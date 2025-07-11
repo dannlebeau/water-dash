@@ -4,23 +4,16 @@ import { Pool, QueryResult } from "pg";
 
 // --- Database Configuration ---
 export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  host: process.env.DB_HOST,
+  port: 5432,
+  user: "postgres",
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   ssl: {
     rejectUnauthorized: false,
   },
 });
 
-
-//export const pool = new Pool({
-//  host: process.env.DB_HOST,
-//  port: 5432,
-//  user: "postgres",
-//  password: process.env.DB_PASSWORD,
-//  database: process.env.DB_NAME,
-//  ssl: {
-//    rejectUnauthorized: false,
-//  },
-//});
 console.log("🧪 Verificando conexión con la base...");
 const prueba = await pool.query("SELECT COUNT(*) FROM puntos_mapa");
 console.log("✅ Conectado. Total registros:", prueba.rows[0].count);
