@@ -90,7 +90,11 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     />
   )
 }
-
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/
 function TableCaption({
   className,
   ...props
@@ -114,3 +118,8 @@ export {
   TableCell,
   TableCaption,
 }
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/

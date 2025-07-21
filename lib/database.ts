@@ -160,7 +160,7 @@ export async function getTableData(): Promise<TableRowData[]> {
       suministro_agua: row.suministro_agua,
       observaciones: row.observaciones,
       origen: row.origen,
-      id_externo: row.id_externo, // Included id_externo as per query
+      id_externo: row.id_externo, 
       tiene_agua: row.tiene_agua,
     }));
   } catch (error: unknown) {
@@ -403,3 +403,8 @@ export async function getMapPoints(limit = 100): Promise<MapPoint[]> {
     return [];
   }
 }
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/

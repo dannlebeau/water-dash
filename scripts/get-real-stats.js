@@ -136,3 +136,9 @@ export async function getRealStatsFromDB() {
   }
   // Paso 4: ¡IMPORTANTE! Asegúrate de que no haya código extra aquí, como pool.end() o llamadas directas a la función.
 }
+
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/

@@ -1,4 +1,4 @@
-// Ruta: tu-proyecto/app/api/data/route.ts
+
 
 import { NextResponse } from "next/server";
 // Importa SOLO la función 'getTableData' y su interfaz 'TableRowData' de tu lib/database.ts.
@@ -35,5 +35,8 @@ export async function GET() {
   }
 }
 
-// NO EXPORTES NADA MÁS EN ESTE ARCHIVO QUE NO SEAN LOS MÉTODOS HTTP (GET, POST, etc.)
-// o configuraciones específicas de Next.js para Route Handlers.
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/

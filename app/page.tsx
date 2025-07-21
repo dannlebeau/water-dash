@@ -115,6 +115,12 @@ export default function Dashboard() {
           </Tabs>
         </div>
       </main>
+      <script src="./assets/js/bloqueos.js"></script>
     </div>
   )
 }
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/

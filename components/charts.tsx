@@ -27,7 +27,11 @@ export interface RawMapPointData {
   id_externo: string;
   origen: string;
 }
-
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/
 // Interface for the processed data in BuildingTypeChart
 interface BuildingChartItem {
   tipo: string;
@@ -175,3 +179,8 @@ export function BuildingTypeChart() {
     </div>
   );
 }
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/

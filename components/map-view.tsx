@@ -1,12 +1,12 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet"
+import { MapContainer, TileLayer, Marker, Popup, GeoJSON } from "react-leaflet"
 import "leaflet/dist/leaflet.css"
 import { Icon } from "leaflet"
 import { Droplets, AlertCircle } from "lucide-react"
+import L from "leaflet";
 
-// Corregir el problema de los iconos en Leaflet
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png"
 import markerIcon from "leaflet/dist/images/marker-icon.png"
 import markerShadow from "leaflet/dist/images/marker-shadow.png"
@@ -26,18 +26,22 @@ interface MapPoint {
 export function MapView() {
   const [mapReady, setMapReady] = useState(false);
   const [data, setData] = useState<MapPoint[]>([]);
+  const [geoData, setGeoData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Solución para los iconos de Leaflet
     delete (Icon.Default.prototype as any)._getIconUrl;
     Icon.Default.mergeOptions({
       iconUrl: markerIcon.src,
       iconRetinaUrl: markerIcon2x.src,
       shadowUrl: markerShadow.src,
     });
-
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/
     const fetchMapData = async () => {
       try {
         setLoading(true);
@@ -48,7 +52,6 @@ export function MapView() {
         const result = await response.json();
         console.log("Datos recibidos del API:", result.data);
         if (result.success) {
-          // Convertir latitud y longitud a números para asegurar que sean válidos
           const parsedData = (result.data as MapPoint[]).map(point => ({
             ...point,
             latitud: parseFloat(String(point.latitud)),
@@ -67,10 +70,24 @@ export function MapView() {
       }
     };
 
+    // Cargar GeoJSON
+    const fetchGeoData = async () => {
+      try {
+        const response = await fetch("/geo/areas_relacionamiento.geojson");
+        if (!response.ok) {
+          throw new Error("No se pudo cargar el GeoJSON");
+        }
+        const geojson = await response.json();
+        setGeoData(geojson);
+      } catch (err) {
+        console.error("Error al cargar la capa GeoJSON:", err);
+      }
+    };
+
     fetchMapData();
+    fetchGeoData();
   }, []);
 
-  // Filtrar solo puntos con coordenadas válidas
   const validPoints = data.filter(
     (p) =>
       typeof p.latitud === "number" &&
@@ -79,16 +96,13 @@ export function MapView() {
       !isNaN(p.longitud)
   );
 
-  console.log("Puntos válidos para mostrar en el mapa:", validPoints);
-
-  // Calcular centro del mapa con puntos válidos
   const center: [number, number] =
     validPoints.length > 0
       ? [
           validPoints.reduce((sum, p) => sum + p.latitud, 0) / validPoints.length,
           validPoints.reduce((sum, p) => sum + p.longitud, 0) / validPoints.length,
         ]
-      : [-36.8201, -73.0443]; // Coordenadas por defecto (Concepción, Chile)
+      : [-36.8201, -73.0443]; // Concepción, Chile
 
   const blueIcon = new Icon({
     iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
@@ -139,6 +153,27 @@ export function MapView() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+
+        {/* Capa GeoJSON */}
+        {geoData && (
+          <GeoJSON
+            data={geoData}
+            style={() => ({
+              color: "#3388ff",
+              //fillColor: "#3388ff",
+              weight: 2,
+              fillOpacity: 0,
+            })}
+            onEachFeature={(feature, layer) => {
+              const etiqueta = feature.properties?.c_dsc_s_adm_pat || "Sector sin nombre";
+              const etiqueta_1 = feature.properties?.c_nom_s_adm_pat || "Sector sin encargado";
+              layer.bindPopup(`Sector: ${etiqueta}<br/>Encargado: ${etiqueta_1}`);
+            }}
+
+          />
+        )}
+
+        {/* Marcadores */}
         {validPoints.map((point) => (
           <Marker
             key={point.id}
@@ -172,3 +207,8 @@ export function MapView() {
     </div>
   );
 }
+/*
+<!--
+    Copyright © 2025 José Córdova-Fredes. Licencia Propietaria.  
+    Prohibido el uso comercial no autorizado.  
+    Prohibida la distribución sin autorización.   -->*/
