@@ -370,7 +370,7 @@ export interface MapPoint {
   latitud: number;
 }
 
-export async function getMapPoints(limit = 100): Promise<MapPoint[]> {
+export async function getMapPoints(): Promise<MapPoint[]> {
   try {
     const query = `
       SELECT 
@@ -389,9 +389,8 @@ export async function getMapPoints(limit = 100): Promise<MapPoint[]> {
         ST_Y(geom) AS latitud
       FROM puntos_mapa
       WHERE geom IS NOT NULL
-      LIMIT $1
     `;
-    const result = await pool.query(query, [limit]);
+    const result = await pool.query(query, []);
     return result.rows.map(row => ({
       ...row,
       fecha_creacion: row.fecha_creacion ? new Date(row.fecha_creacion).toISOString() : null,
