@@ -9,10 +9,8 @@ import { MoreHorizontal, Eye, Droplets, MapPin, FileText, AlertCircle } from "lu
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-// Importa la interfaz RawMapPointData desde donde la hayas definido (ej. lib/database o components/charts)
-// Esto es CRUCIAL para el tipado correcto de los datos de la tabla.
-// Asumo que tu API /api/data devuelve un array de RawMapPointData.
-import { RawMapPointData } from "../components/charts"; // Asegúrate de que esta ruta sea correcta
+
+import { RawMapPointData } from "../components/charts"; 
 
 export function DataTableClient() {
   // 1. Tipado correcto para el estado 'data'
@@ -35,7 +33,6 @@ export function DataTableClient() {
         if (result.success && result.data) {
           setData(result.data);
         } else {
-          // Si la API devuelve 'success: false', usa su mensaje de error
           setError(result.error || "Error desconocido al obtener datos de la tabla.");
         }
       })
@@ -74,8 +71,6 @@ export function DataTableClient() {
   }
 
   if (data.length === 0) {
-    // Podrías añadir un estado para diferenciar entre "sin datos" y "cargando inicialmente"
-    // Pero para tablas vacías después de una carga exitosa, este mensaje es adecuado.
     return (
       <div className="text-center py-8 text-muted-foreground">
         <Droplets className="h-12 w-12 mx-auto mb-4 opacity-50" />

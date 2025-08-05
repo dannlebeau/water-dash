@@ -4,7 +4,7 @@ import { getMapPoints } from "@/lib/database"
 
 export async function GET() {
   try {
-    const data = await getMapPoints(100); // Puedes ajustar el límite si lo deseas
+    const data = await getMapPoints(); // Puedes ajustar el límite si lo deseas
     return NextResponse.json({ success: true, data });
   } catch (error: unknown) {
     console.error("❌ Error al obtener puntos del mapa:", error);
